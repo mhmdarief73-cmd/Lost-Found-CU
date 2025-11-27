@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Header Fakultas + Zona Integritas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f3f8f5;
+        }
+
+        .wrapper {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 24px 32px 32px;
+            background: #f7fbf8;
+            border-radius: 16px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        /* BARIS ATAS: logo kiri + teks tengah + foto kampus kanan */
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        /* WADAH LOGO KAMPUS */
+        .logo-wrap {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .logo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .fakultas-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .fakultas-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bullet {
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            background: #000000;
+        }
+
+        .fakultas-text {
+            font-size: 26px;
+            font-weight: 700;
+            color: #000000;
+            letter-spacing: 0.5px;
+        }
+
+        .universitas {
+            margin-top: 12px;
+            margin-left: 20px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #000000;
+        }
+
+        /* FOTO KAMPUS DI POJOK KANAN */
+        .kampus-thumb {
+            width: 220px;
+            height: 120px;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18);
+            flex-shrink: 0;
+        }
+
+        .kampus-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* BAGIAN BAWAH */
+        .welcome-section {
+            margin-top: 24px;
+            background: #ffffff;
+            padding: 30px 32px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            border-left: 6px solid #000000;
+        }
+
+        .welcome-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 12px;
+        }
+
+        .welcome-title span {
+            color: #000000;
+        }
+
+        .welcome-subtitle {
+            font-size: 22px;
+            color: #000000;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .section-title {
+            margin-top: 18px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #000000;
+            padding-bottom: 6px;
+            border-bottom: 4px solid #000000;
+            display: inline-block;
+        }
+
+        @media (max-width: 768px) {
+            .wrapper {
+                margin: 16px;
+                padding: 20px 18px 24px;
+            }
+
+            .header-top {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .logo-wrap {
+                width: 64px;
+                height: 64px;
+            }
+
+            .fakultas-text {
+                font-size: 22px;
+            }
+
+            .universitas {
+                margin-left: 20px;
+                font-size: 14px;
+            }
+
+            .kampus-thumb {
+                width: 100%;
+                height: 160px;
+                margin-top: 12px;
+            }
+
+            .welcome-title {
+                font-size: 26px;
+            }
+
+            .welcome-subtitle {
+                font-size: 18px;
+            }
+
+            .section-title {
+                font-size: 18px;
+            }
+        }
+
+        /* Parallax section */
+        .prosedur-wrapper {
+            position: relative;
+            padding: 80px 0;
+            overflow: hidden;
+        }
+
+        .parallax-bg {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(135deg, #e9f5f0, #f5f7fb);
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+
+        .prosedur-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        .prosedur-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #000000;
+            margin-bottom: 28px;
+        }
+
+        .prosedur-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .prosedur-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 32px 28px;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+        }
+
+        .prosedur-card h3 {
+            font-size: 22px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 16px;
+        }
+
+        .prosedur-card p {
+            margin-bottom: 12px;
+            color: #000000;
+            line-height: 1.6;
+        }
+
+        .prosedur-card ol {
+            padding-left: 20px;
+            color: #000000;
+            line-height: 1.7;
+        }
+
+        .prosedur-card li + li {
+            margin-top: 4px;
+        }
+
+        /* Database section */
+        .database-wrapper {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding: 0 32px 40px;
+        }
+
+        .db-title {
+            font-size: 26px;
+            font-weight: 600;
+            color: #000000;
+        }
+
+        .db-subtitle {
+            margin-top: 4px;
+            color: #000000;
+            font-size: 14px;
+        }
+
+        .db-grid {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .db-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.07);
+        }
+
+        .db-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #000000;
+        }
+
+        .db-card table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .db-card thead {
+            background: #f3f4f6;
+        }
+
+        .db-card th,
+        .db-card td {
+            padding: 8px 10px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .db-card tbody tr:nth-child(even) {
+            background: #f9fafb;
+        }
+
+        /* Form section */
+        .form-wrapper {
+            max-width: 900px;
+            margin: 0 auto 60px;
+            padding: 0 32px;
+        }
+
+        .form-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 28px 24px 32px;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+        }
+
+        .form-card h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #000000;
+            margin-bottom: 8px;
+        }
+
+        .form-desc {
+            font-size: 14px;
+            color: #000000;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            color: #000000;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            border-radius: 10px;
+            border: 1px solid #d1d5db;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #000000;
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-submit {
+            margin-top: 12px;
+            background: #000000;
+            color: #ffffff;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.1s ease;
+        }
+
+        .btn-submit:hover {
+            background: #333333;
+            transform: translateY(-1px);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 900px) {
+            .prosedur-grid,
+            .db-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* FOOTER */
+        .site-footer {
+            margin-top: 40px;
+            background: #111827;
+            color: #f9fafb;
+            padding: 24px 32px 28px;
+            font-size: 14px;
+        }
+
+        .site-footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.footer-left {
+    flex: 2;
+    max-width: 70%;
+}
+
+.footer-right {
+    flex: 1;
+    text-align: right;
+}
+
+.footer-right h4,
+.footer-right p {
+    text-align: right;
+}
+
+@media (max-width: 768px) {
+    .footer-grid {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .footer-left,
+    .footer-right {
+        max-width: 100%;
+        text-align: left;
+    }
+
+    .footer-right h4,
+    .footer-right p {
+        text-align: left;
+    }
+}
+
+        .site-footer h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .site-footer p {
+            margin-bottom: 4px;
+        }
+
+        .site-footer a {
+            color: #e5e7eb;
+            text-decoration: none;
+        }
+
+        .site-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- HEADER: logo kiri + teks fakultas tengah + foto kampus kanan -->
+        <div class="header-top">
+            <!-- Logo Kampus -->
+            <div class="logo-wrap">
+                <img src="cu.jpg" alt="Logo Kampus">
+            </div>
+
+            <!-- List Fakultas -->
+            <div class="fakultas-list">
+                <div class="fakultas-item">
+                    <div class="bullet"></div>
+                    <div class="fakultas-text">Fakultas Ekonomi & Bisnis CU</div>
+                </div>
+                <div class="fakultas-item">
+                    <div class="bullet"></div>
+                    <div class="fakultas-text">Fakultas Ilmu Komputer CU</div>
+                </div>
+                <div class="universitas">Cakrawala University</div>
+            </div>
+
+            <!-- FOTO KAMPUS DI KANAN -->
+            <div class="kampus-thumb">
+                <img src="gedungkampus.jpg" alt="Kampus Cakrawala University">
+            </div>
+        </div>
+
+        <!-- Bagian Bawah -->
+        <div class="welcome-section">
+            <h2 class="welcome-title">Selamat Datang di <span>Zona Aman</span></h2>
+            <p class="welcome-subtitle">
+                Mari Wujudkan Lingkungan Kampus<br>
+                yang Tentram, Aman dan Bersih<br>
+            </p>
+        </div>
+
+        <h3 class="section-title">
+            Layanan Pengaduan Kehilangan dan Penemuan Barang
+        </h3>
+    </div>
+
+    <!-- ========= SECTION PROSEDUR (PARALLAX) ========= -->
+    <section class="prosedur-wrapper">
+        <div class="parallax-bg"></div>
+
+        <div class="prosedur-inner">
+            <h2 class="prosedur-title">Prosedur Operasional</h2>
+
+            <div class="prosedur-grid">
+                <!-- Kartu Kehilangan Barang -->
+                <div class="prosedur-card">
+                    <h3>KEHILANGAN BARANG</h3>
+                    <p>Jika kamu merasa kehilangan barang di lingkungan Kampus CU, lakukan langkah-langkah berikut:</p>
+                    <ol>
+                        <li>Ingat kapan dan di mana terakhir kali kamu bersama dengan barang tersebut.</li>
+                        <li>Laporkan dengan mengisi formulir laporan kehilangan.</li>
+                        <li>Isi formulir dengan rinci, termasuk deskripsi barang, lokasi dan waktu terakhir dilihat, serta informasi kontak.</li>
+                        <li>Tunggu informasi lanjutan apabila barang ditemukan oleh team kami.</li>
+                    </ol>
+                </div>
+
+                <!-- Kartu Penemuan Barang -->
+                <div class="prosedur-card">
+                    <h3>PENEMUAN BARANG</h3>
+                    <p>Jika kamu menemukan barang di lingkungan Kampus CU, lakukan langkah-langkah berikut:</p>
+                    <ol>
+                        <li>Amankan barang tersebut dengan tetap menjaga kondisinya.</li>
+                        <li>Laporkan dengan mengisi formulir laporan penemuan barang.</li>
+                        <li>Isi formulir dengan rinci, termasuk deskripsi barang, lokasi, waktu ditemukan, serta informasi kontak.</li>
+                        <li>Koordinasikan dengan team kami untuk menyerahkan barang tersebut.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========= SECTION DATABASE (SIMULASI REALTIME) ========= -->
+    <section class="database-wrapper">
+    <h2 class="db-title">Database Lost &amp; Found (Realtime)</h2>
+    <p class="db-subtitle">Data di bawah ini otomatis terisi dari Form Laporan Keamanan.</p>
+
+    <button id="btn-copy-excel" class="btn-submit" style="margin-top:16px; margin-bottom:8px;">
+        Copy untuk Excel
+    </button>
+
+
+        <div class="db-grid">
+            <!-- Tabel Barang Hilang -->
+            <div class="db-card">
+                <h3>Database Barang Hilang</h3>
+                <table id="table-hilang">
+                    <thead>
+                        <tr>
+                            <th>Waktu</th>
+                            <th>Pelapor</th>
+                            <th>Status</th>
+                            <th>Jenis Laporan</th>
+                            <th>Deskripsi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Baris data akan ditambahkan via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Tabel Penemuan Barang -->
+            <div class="db-card">
+                <h3>Database Penemuan Barang</h3>
+                <table id="table-temu">
+                    <thead>
+                        <tr>
+                            <th>Waktu</th>
+                            <th>Pelapor</th>
+                            <th>Status</th>
+                            <th>Jenis Laporan</th>
+                            <th>Deskripsi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Baris data akan ditambahkan via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========= SECTION FORM LOST & FOUND ========= -->
+    <section class="form-wrapper">
+        <div class="form-card">
+            <h2>Form Laporan Lost & Found</h2>
+            <p class="form-desc">
+                Form Lost & Found adalah layanan yang digunakan untuk melaporkan kehilangan atau penemuan barang di lingkungan Kampus Cakrawala.
+            </p>
+
+            <form id="lostFoundForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="nama@cakrawala.ac.id" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="nama">Nama Pelapor</label>
+                    <input id="nama" name="nama" type="text" placeholder="Nama lengkap" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="telepon">Nomor Telepon yang Dapat Dihubungi</label>
+                    <input id="telepon" name="telepon" type="tel" placeholder="08xxxxxxxxxx" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status Pelapor</label>
+                    <select id="status" name="status" required>
+                        <option value="">-- Pilih status --</option>
+                        <option value="Mahasiswa">Mahasiswa</option>
+                        <option value="Dosen">Dosen</option>
+                        <option value="Tamu">Tamu</option>
+                        <option value="Pimpinan">Pimpinan</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="jenis">Apa yang ingin Anda laporkan?</label>
+                    <select id="jenis" name="jenis" required>
+                        <option value="">-- Pilih jenis laporan --</option>
+                        <option value="Kehilangan Barang">Kehilangan Barang</option>
+                        <option value="Penemuan Barang">Penemuan Barang</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="deskripsi">Deskripsi Barang / Kronologi Singkat</label>
+                    <textarea id="deskripsi" name="deskripsi" rows="4" placeholder="Tuliskan deskripsi barang, lokasi, dan waktu kejadian" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Kirim Laporan</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ========= FOOTER ========= -->
+    <footer class="site-footer">
+  <div class="site-footer-inner footer-grid">
+    <!-- Kolom kiri: info layanan pengantaran -->
+    <div class="footer-left">
+      <p>Lost and Found CU dapat kalian gunakan apabila barang kalian sudah ditemukan namun kalian tidak bisa mengambilnya secara langsung.</p>
+      <p>Kami dapat membantu mengantarkan barang ke alamat yang tercantum pada form data.</p>
+      <p>Untuk informasi lebih lanjut mengenai biaya pengantaran dan jadwal pengiriman, silakan hubungi admin kami di nomor: 08xxxxxxxxxx.</p>
+      <p>Email: <a href="mailto:fakultas.FEB@cakrawala.ac.id">fakultas.FEB@cakrawala.ac.id</a></p>
+    </div>
+
+    <!-- Kolom kanan: Hubungi Kami + Kantor Humas -->
+    <div class="footer-right">
+      <h4>Hubungi Kami</h4>
+      <p>Fakultas Ekonomi &amp; Bisnis Cakrawala University</p>
+      <p>Kampus CU, Kemang Jakarta Selatan 12720</p>
+      <br>
+      <p><strong>Kantor Humas</strong></p>
+      <p>Telp: +62 4565878975</p>
+      <p>Email: <a href="mailto:fakultas.FEB@cakrawala.ac.id">fakultas.FEB@cakrawala.ac.id</a></p>
+    </div>
+  </div>
+</footer>
+
+
+    <!-- ========= JAVASCRIPT UNTUK DATABASE REALTIME ========= -->
+    <script>
+        // Load data dari localStorage saat halaman dimuat
+        let dataHilang = JSON.parse(localStorage.getItem('dataHilang')) || [];
+        let dataTemu = JSON.parse(localStorage.getItem('dataTemu')) || [];
+
+        function renderTables() {
+            const tbodyHilang = document.querySelector('#table-hilang tbody');
+            const tbodyTemu = document.querySelector('#table-temu tbody');
+
+            tbodyHilang.innerHTML = '';
+            tbodyTemu.innerHTML = '';
+
+            dataHilang.forEach(item => {
+                const row = `<tr>
+                    <td>${item.waktu}</td>
+                    <td>${item.nama}</td>
+                    <td>${item.status}</td>
+                    <td>${item.jenis}</td>
+                    <td>${item.deskripsi}</td>
+                </tr>`;
+                tbodyHilang.innerHTML += row;
+            });
+
+            dataTemu.forEach(item => {
+                const row = `<tr>
+                    <td>${item.waktu}</td>
+                    <td>${item.nama}</td>
+                    <td>${item.status}</td>
+                    <td>${item.jenis}</td>
+                    <td>${item.deskripsi}</td>
+                </tr>`;
+                tbodyTemu.innerHTML += row;
+            });
+        }
+
+        // Render tabel saat halaman pertama dibuka
+        renderTables();
+
+        // Handle form submit
+        document.getElementById('lostFoundForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = {
+                waktu: new Date().toLocaleString('id-ID'),
+                email: document.getElementById('email').value,
+                nama: document.getElementById('nama').value,
+                telepon: document.getElementById('telepon').value,
+                status: document.getElementById('status').value,
+                jenis: document.getElementById('jenis').value,
+                deskripsi: document.getElementById('deskripsi').value
+            };
+
+            // Pisahkan ke database yang sesuai
+            if (formData.jenis === 'Kehilangan Barang') {
+                dataHilang.push(formData);
+                localStorage.setItem('dataHilang', JSON.stringify(dataHilang));
+            } else {
+                dataTemu.push(formData);
+                localStorage.setItem('dataTemu', JSON.stringify(dataTemu));
+            }
+
+            // Render ulang tabel
+            renderTables();
+
+            // Reset form
+            this.reset();
+            alert('Laporan berhasil dikirim!');
+        });
+              // ====== COPY SEMUA DATA KE CLIPBOARD (SIAP PASTE KE EXCEL) ======
+      document.getElementById('btn-copy-excel').addEventListener('click', async function () {
+        // Header harus sama dengan yang di Excel
+        let lines = [];
+        lines.push(['TimeStamp', 'Email', 'Nama', 'Telepon', 'Status', 'Jenis', 'Deskripsi']);
+
+        // Gabung data hilang + temu
+        const allData = [...dataHilang, ...dataTemu];
+
+        allData.forEach(item => {
+          lines.push([
+            item.waktu || '',
+            item.email || '',
+            item.nama || '',
+            item.telepon || '',
+            item.status || '',
+            item.jenis || '',
+            item.deskripsi ? item.deskripsi.replace(/\n/g, ' ') : ''
+          ]);
+        });
+
+        // Bikin teks dengan pemisah TAB dan baris baru (format yang disukai Excel)
+        const tsv = lines.map(row => row.join('\t')).join('\n');
+
+        try {
+          await navigator.clipboard.writeText(tsv);
+          alert('Data sudah dicopy. Buka Excel, klik sel A2 lalu tekan Ctrl+V.');
+        } catch (err) {
+          console.error('Gagal copy ke clipboard', err);
+          alert('Browser tidak mengizinkan akses clipboard. Kamu bisa klik di tabel, Ctrl+A, lalu Ctrl+C sebagai alternatif.');
+        }
+      });
+
+    </script>
+</body>
+</html>
